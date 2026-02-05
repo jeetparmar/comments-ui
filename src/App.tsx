@@ -250,6 +250,11 @@ export default function App() {
           <h1>Community</h1>
         </div>
         <div className="meta-container">
+          {data?.totalComments !== undefined && data.totalComments > 0 && (
+            <div className="meta">
+              <span style={{ verticalAlign: 'middle' }}>Total - {data.totalComments} Comments</span>
+            </div>
+          )}
           <button
             onClick={toggleTheme}
             className="theme-toggle"
