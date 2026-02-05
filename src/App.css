@@ -599,16 +599,36 @@ button.primary:disabled {
   }
 
   .btn-magic span,
-  .primary span {
+  .panel-head .primary span {
     display: none;
   }
 
-  /* Hide labels on mobile */
-  .primary {
+  /* Only hide labels on mobile for the header button */
+  .panel-head .primary {
     width: 32px;
     height: 32px;
     justify-content: center;
     padding: 0 !important;
     border-radius: 50% !important;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .modal-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .modal-actions button span {
+    display: inline-block !important;
+    /* Force show text in modals */
+  }
+
+  .modal .primary {
+    border-radius: var(--radius-md) !important;
   }
 }

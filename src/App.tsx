@@ -21,7 +21,9 @@ import {
   Hash,
   Search,
   Sparkles,
-  X
+  X,
+  Send,
+  Save
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -443,7 +445,12 @@ export default function App() {
                     }
                   }}
                 >
-                  {isUpdating ? <Loader2 className="animate-spin" size={16} /> : "Save"}
+                  {isUpdating ? <Loader2 className="animate-spin" size={16} /> : (
+                    <>
+                      <Save size={16} />
+                      <span>Save</span>
+                    </>
+                  )}
                 </button>
               </div>
             </motion.div>
@@ -480,7 +487,12 @@ export default function App() {
                     }
                   }}
                 >
-                  {isDeleting ? <Loader2 className="animate-spin" size={16} /> : "Delete"}
+                  {isDeleting ? <Loader2 className="animate-spin" size={16} /> : (
+                    <>
+                      <Trash2 size={16} />
+                      <span>Delete</span>
+                    </>
+                  )}
                 </button>
               </div>
             </motion.div>
@@ -537,7 +549,12 @@ export default function App() {
                     }
                   }}
                 >
-                  {isCreating ? <Loader2 className="animate-spin" size={16} /> : "Post"}
+                  {isCreating ? <Loader2 className="animate-spin" size={16} /> : (
+                    <>
+                      <Send size={16} />
+                      <span>{createParentId ? "Reply" : "Post"}</span>
+                    </>
+                  )}
                 </button>
               </div>
             </motion.div>
