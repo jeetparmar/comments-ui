@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import {
   useCreateCommentMutation,
@@ -235,13 +235,6 @@ export default function App() {
     }
   }, [lastAction]);
 
-  const totalMeta = useMemo(() => {
-    if (searchTerm) {
-      return `Filtered: ${data?.totalComments ?? "—"}`;
-    }
-    return `Total: ${data?.totalComments ?? "—"}`;
-  }, [data?.totalComments, searchTerm]);
-
   const toggleTheme = () => setTheme(t => t === 'light' ? 'dark' : 'light');
 
   const handleMagicFill = (setter: (v: string) => void) => {
@@ -257,12 +250,13 @@ export default function App() {
           <h1>Community</h1>
         </div>
         <div className="meta-container">
-          <button className="theme-toggle" style={{ width: '32px', height: '32px' }} onClick={toggleTheme}>
+          <button
+            onClick={toggleTheme}
+            className="theme-toggle"
+            title="Toggle theme"
+          >
             {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
           </button>
-          <div className="meta">
-            Pg {page} · {totalMeta}
-          </div>
         </div>
       </header>
 
@@ -270,44 +264,48 @@ export default function App() {
         <div className="panel-head">
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <h2>Activity</h2>
-            <button
-              type="button"
-              className="primary"
-              style={{ padding: '4px 12px', height: '32px' }}
-              onClick={() => {
-                setCreateParentId("");
-                setCreateText("");
-                setCreateOpen(true);
-              }}
-            >
-              <Plus size={14} />
-              <span>New</span>
-            </button>
-          </div>
-          <div className="filters">
-            <div className="field">
-              <input
-                placeholder="Search comments..."
-                value={searchTerm}
-                onChange={(e) => {
-                  setSearchTerm(e.target.value);
-                  setPage(1);
+            {(data?.totalComments ?? 0) > 0 && (
+              <button
+                type="button"
+                className="primary"
+                style={{ padding: '4px 12px', height: '32px' }}
+                onClick={() => {
+                  setCreateParentId("");
+                  setCreateText("");
+                  setCreateOpen(true);
                 }}
-              />
-              {searchTerm && (
-                <button
-                  className="btn-clear"
-                  onClick={() => {
-                    setSearchTerm("");
+              >
+                <Plus size={14} />
+                <span>New</span>
+              </button>
+            )}
+          </div>
+          {(data?.totalComments ?? 0) > 0 && (
+            <div className="filters">
+              <div className="field">
+                <input
+                  placeholder="Search comments..."
+                  value={searchTerm}
+                  onChange={(e) => {
+                    setSearchTerm(e.target.value);
                     setPage(1);
                   }}
-                  title="Clear search"
-                >
-                  <X size={12} />
-                </button>
-              )}
+                />
+                {searchTerm && (
+                  <button
+                    className="btn-clear"
+                    onClick={() => {
+                      setSearchTerm("");
+                      setPage(1);
+                    }}
+                    title="Clear search"
+                  >
+                    <X size={12} />
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         {isLoading && (
@@ -365,25 +363,27 @@ export default function App() {
           </motion.div>
         )}
 
-        <div className="pager" style={{ marginTop: '20px', gap: '8px' }}>
-          <button
-            type="button"
-            style={{ padding: '6px 14px', fontSize: '13px' }}
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            disabled={page === 1 || isFetching}
-          >
-            Prev
-          </button>
-          <span style={{ fontWeight: 600, fontSize: '14px' }}>{page}</span>
-          <button
-            type="button"
-            style={{ padding: '6px 14px', fontSize: '13px' }}
-            onClick={() => setPage((p) => p + 1)}
-            disabled={isFetching || !data?.comments?.length || (data.comments.length < PAGE_SIZE)}
-          >
-            Next
-          </button>
-        </div>
+        {(data?.totalComments ?? 0) > PAGE_SIZE && (
+          <div className="pager" style={{ marginTop: '20px', gap: '8px' }}>
+            <button
+              type="button"
+              style={{ padding: '6px 14px', fontSize: '13px' }}
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              disabled={page === 1 || isFetching}
+            >
+              Prev
+            </button>
+            <span style={{ fontWeight: 600, fontSize: '14px' }}>{page}</span>
+            <button
+              type="button"
+              style={{ padding: '6px 14px', fontSize: '13px' }}
+              onClick={() => setPage((p) => p + 1)}
+              disabled={isFetching || !data?.comments?.length || (data.comments.length < PAGE_SIZE)}
+            >
+              Next
+            </button>
+          </div>
+        )}
       </section>
 
       <AnimatePresence>
