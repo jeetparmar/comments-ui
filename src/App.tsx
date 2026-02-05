@@ -20,7 +20,8 @@ import {
   Calendar,
   Hash,
   Search,
-  Sparkles
+  Sparkles,
+  X
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -155,6 +156,15 @@ function CommentItem({
                 value={localSearch}
                 onChange={(e) => setLocalSearch(e.target.value)}
               />
+              {localSearch && (
+                <button
+                  className="btn-clear"
+                  onClick={() => setLocalSearch("")}
+                  title="Clear search"
+                >
+                  <X size={10} />
+                </button>
+              )}
             </div>
             {isFetching && (
               <div className="status" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '13px' }}>
@@ -282,6 +292,18 @@ export default function App() {
                   setPage(1);
                 }}
               />
+              {searchTerm && (
+                <button
+                  className="btn-clear"
+                  onClick={() => {
+                    setSearchTerm("");
+                    setPage(1);
+                  }}
+                  title="Clear search"
+                >
+                  <X size={12} />
+                </button>
+              )}
             </div>
           </div>
         </div>

@@ -201,8 +201,14 @@ h1 {
   flex-shrink: 0;
 }
 
-.item-content {
-  flex: 1;
+.filters .field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.filters .field input {
+  padding-right: 32px;
 }
 
 .text {
@@ -363,6 +369,7 @@ button.primary:disabled {
   border-radius: 6px;
   padding: 4px 8px;
   margin-bottom: 4px;
+  position: relative;
 }
 
 [data-theme='dark'] .mini-search {
@@ -376,11 +383,40 @@ button.primary:disabled {
   color: var(--text-primary);
   width: 100%;
   outline: none;
+  padding-right: 22px;
 }
 
 .mini-search svg {
   color: var(--text-secondary);
   flex-shrink: 0;
+}
+
+.btn-clear {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  position: absolute;
+  right: 8px;
+}
+
+.mini-search .btn-clear {
+  right: 6px;
+}
+
+.btn-clear:hover {
+  background: rgba(0, 0, 0, 0.1);
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .btn-clear:hover {
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .modal-backdrop {
